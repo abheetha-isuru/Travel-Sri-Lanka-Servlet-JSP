@@ -63,7 +63,7 @@ Install the following software before running the project:
 Open a terminal and execute:
 
 ```bash
-git clone https://github.com/YOUR_GITHUB_USERNAME/Travel-Sri-Lanka-Servlet-JSP.git
+git clone https://github.com/abheethakumara98-del/Travel-Sri-Lanka-Servlet-JSP.git
 ```
 
 Navigate to the project directory:
