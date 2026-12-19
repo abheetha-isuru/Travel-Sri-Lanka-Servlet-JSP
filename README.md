@@ -2,27 +2,46 @@
 
 A travel agency web application developed using Java Servlets, JSP, MySQL, HTML, CSS, and JavaScript.
 
-## Features
+This project demonstrates the development of a dynamic web application using Java Enterprise Web Technologies. It includes user authentication, administration features, travel applications, blog management, contact management, and email notifications.
+
+The project is publicly shared to help students learn, explore, and understand Java Servlet and JSP web application development.
+
+---
+
+## Project Features
 
 - User registration and login
+- User profile management
 - Admin dashboard and user management
 - Travel applications and booking requests
-- Blog posts, comments, likes, and ratings
+- Blog post management
+- Blog comments, likes, and ratings
 - Contact and inquiry management
-- Email notifications and password reset verification
-- Profile management
+- Email notifications
+- Password reset verification
+- Image uploading and management
+- Database integration using MySQL
+
+---
 
 ## Technologies Used
 
-- Java 11
-- Java Servlets
-- JavaServer Pages (JSP)
-- MySQL
-- Apache Tomcat 9
-- Maven
-- HikariCP
-- BCrypt password hashing
-- JavaMail API
+| Technology | Purpose |
+|---|---|
+| Java | Backend programming |
+| Java Servlets | Request handling and application logic |
+| JSP | Dynamic web pages |
+| MySQL | Database management |
+| HTML5 | Web page structure |
+| CSS3 | Styling and layout |
+| JavaScript | Frontend interactions |
+| Apache Tomcat 9 | Web application server |
+| Apache Maven | Dependency and build management |
+| HikariCP | Database connection pooling |
+| JavaMail API | Email functionality |
+| BCrypt | Password hashing |
+
+---
 
 ## Requirements
 
@@ -33,36 +52,47 @@ Install the following software before running the project:
 - MySQL Server
 - MySQL Workbench (recommended)
 - Apache Maven
+- IntelliJ IDEA, Eclipse, or another Java IDE
+
+---
 
 ## Installation and Setup
 
-### 1. Clone the repository
+### 1. Clone the Repository
+
+Open a terminal and execute:
 
 ```bash
 git clone https://github.com/YOUR_GITHUB_USERNAME/Travel-Sri-Lanka-Servlet-JSP.git
 ```
 
+Navigate to the project directory:
+
+```bash
+cd Travel-Sri-Lanka-Servlet-JSP
+```
+
 Open the project in your preferred Java IDE.
 
-### 2. Create the database
+### 2. Create the Database
 
-1. Start MySQL Server.
+1. Start your MySQL Server.
 2. Open MySQL Workbench.
 3. Open the SQL file located at:
 
    `DB/travel_sri_lanka_db.sql`
 
-4. Execute the SQL script to create and populate the database.
+4. Execute the SQL script.
 
-The SQL file includes sample users, blog posts, applications, comments, likes, ratings, and contact messages.
+The script creates and populates the database with demonstration data, including sample users, applications, blog posts, comments, likes, ratings, and contact messages.
 
-### 3. Configure the database connection
+### 3. Configure the Database Connection
 
-Open:
+Open the following file:
 
 `src/main/java/com/travelsrilanka/util/DatabaseUtil.java`
 
-Replace the database username and password placeholders with your own MySQL credentials:
+Find the database username and password configuration and replace the placeholders with your own MySQL credentials:
 
 ```java
 // Database username: Replace with your own MySQL username.
@@ -72,50 +102,60 @@ config.setUsername("YOUR_DATABASE_USERNAME");
 config.setPassword("YOUR_DATABASE_PASSWORD");
 ```
 
-Also check the database username and password placeholders in:
+Also check the database configuration in:
 
 `src/main/webapp/WEB-INF/web.xml`
 
-Replace them with your own values.
+Replace the corresponding username and password placeholders with your own MySQL credentials.
 
-### 4. Configure email settings (optional)
+**Important:** Do not publish your real database password or other private credentials.
 
-The project contains email configuration in:
+### 4. Configure Email Settings (Optional)
+
+The project contains email configuration in the following files:
 
 - `src/main/java/com/travelsrilanka/util/EmailUtil.java`
 - `src/main/java/com/travelsrilanka/service/EmailService.java`
 
-Replace the email address and Gmail App Password placeholders with your own email credentials.
+Replace the email address and password placeholders with your own email credentials.
 
-For Gmail, use a Gmail App Password rather than your normal Google account password. Email functionality requires valid SMTP credentials.
+For Gmail, use a Gmail App Password instead of your normal Google account password.
 
-### 5. Build the project
+Email functionality requires valid SMTP credentials. Without configuring these credentials, email-related features may not work.
 
-Open a terminal in the project root and run:
+### 5. Build the Project
+
+Open a terminal in the project root directory and execute:
 
 ```bash
 mvn clean package
 ```
 
-Maven will generate the WAR file inside the `target` directory.
+Maven will download the required dependencies and generate the WAR file inside the `target` directory.
 
-### 6. Run the application
+### 6. Run the Application
 
 Deploy the generated WAR file to Apache Tomcat 9.
 
-The Maven configuration uses the application context path:
+The application context path is:
 
 `/travel-sri-lanka-professional`
 
-Open the application in your browser:
+Start the Tomcat server and open the following URL in your browser:
 
-`http://localhost:8080/travel-sri-lanka-professional/`
+```text
+http://localhost:8080/travel-sri-lanka-professional/
+```
 
-The actual port depends on your Tomcat configuration.
+**Note:** The port number may be different depending on your Tomcat configuration.
+
+---
 
 ## Demo Login Accounts
 
-The SQL script inserts demonstration accounts for testing.
+The SQL database includes demonstration accounts for testing the application.
+
+These accounts are provided so students can explore the different user roles and application features.
 
 ### Administrator Accounts
 
@@ -133,7 +173,14 @@ The SQL script inserts demonstration accounts for testing.
 | sarah@example.com | admin123 |
 | mike@example.com | admin123 |
 
-**Important:** These are demonstration accounts included in the sample database. They are not intended for production use. Change or replace the demo credentials before deploying a real application.
+**Important:**
+
+- These are dummy demonstration accounts included in the SQL database.
+- The credentials are intended for local testing and educational purposes.
+- Do not use these passwords for real accounts or production deployments.
+- Anyone using this project can access the demo credentials.
+
+---
 
 ## Project Structure
 
@@ -146,28 +193,64 @@ Travel-Sri-Lanka-Servlet-JSP/
 ├── src/
 │   └── main/
 │       ├── java/
-│       │   └── com/travelsrilanka/
-│       │       ├── controller/
-│       │       ├── dao/
-│       │       ├── model/
-│       │       ├── service/
-│       │       └── util/
+│       │   └── com/
+│       │       └── travelsrilanka/
+│       │           ├── controller/
+│       │           ├── dao/
+│       │           ├── model/
+│       │           ├── service/
+│       │           └── util/
 │       │
 │       └── webapp/
 │           └── WEB-INF/
 │
-├── pom.xml
 ├── .gitignore
+├── build.sh
+├── pom.xml
 └── README.md
 ```
 
-## Notes
+---
+
+## Educational Use and Contributions
+
+This project is shared publicly to help students learn and understand Java Servlet and JSP web application development.
+
+Students are welcome to:
+
+- Explore and study the source code.
+- Use the code as a learning reference for academic projects.
+- Modify and improve the code for educational purposes.
+- Learn from the project structure, database design, and implementation.
+- Experiment with the application and develop additional features.
+
+If you use or adapt this project, please consider giving credit by linking to this repository.
+
+**Academic Integrity:**
+
+This project is intended as a learning resource. Students should understand the code they use, make their own contributions, and follow their university's academic integrity requirements. Do not submit someone else's work as your own.
+
+Suggestions, improvements, and contributions are welcome.
+
+---
+
+## Important Notes
 
 - The project is configured for Apache Tomcat 9.
-- Database and email credentials must be configured locally.
-- The `target/` directory contains generated build files and should not be committed to the repository.
-- The SQL file contains sample data for demonstration and testing purposes.
+- Database credentials must be configured locally.
+- Email credentials must be configured locally if email functionality is required.
+- The `target/` directory contains generated build files and is not included in the repository. Maven recreates it during the build process.
+- The SQL file contains demonstration data for testing.
+- Change demonstration credentials and review application security before any real-world deployment.
+
+---
 
 ## Author
 
 Developed as a Java Servlet and JSP web application project.
+
+---
+
+**Thank you for visiting this repository!**
+
+I hope this project helps other students learn, experiment, and develop their own Java web applications.
