@@ -1,0 +1,38 @@
+# IDE files
+.idea/
+*.iml
+*.iws
+
+# Build files
+target/
+build/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+logs/
+
+# Database
+*.db
+*.sqlite
+
+# Temporary files
+*.tmp
+*.temp
+
+# Configuration files with sensitive data
+application-local.properties
+database-local.properties
+
+# Backup files
+*.bak
+*.backup
+
+# Node modules (if using frontend build tools)
+node_modules/
+
+# Maven wrapper
+.mvn/wrapper/maven-wrapper.jar
